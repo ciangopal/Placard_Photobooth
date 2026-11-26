@@ -2,633 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111113">
 <title>Photo Booth</title>
 
 <style>
-:root {
-  --bg: #111113;
-  --panel: #1c1c20;
-  --gold: #d4af37;
-  --cream: #f2ead7;
-  --muted: #99999f;
-  --red: #9e2929;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--cream);
-  font-family: Georgia, "Times New Roman", serif;
-  text-align: center;
-}
-
-button, input {
-  font: inherit;
-}
-
-header {
-  position: relative;
-  padding: 24px 56px 12px;
-}
-
-header h1 {
-  margin: 0;
-  color: var(--gold);
-  font-size: clamp(24px, 6vw, 38px);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-header p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-#host-settings-btn {
-  position: absolute;
-  top: 18px;
-  right: 16px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid #38383f;
-  border-radius: 6px;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.screen {
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 12px 18px 35px;
-}
-
-.camera-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #292929;
-  border: 3px solid var(--gold);
-  border-radius: 5px;
-}
-
-#video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scaleX(-1);
-}
-
-#placard {
-  position: absolute;
-  bottom: 6%;
-  left: 9%;
-  width: 82%;
-  padding: 12px 10px;
-  background: #e8e4d8;
-  color: #161616;
-  border: 3px solid #171717;
-  box-shadow: 0 3px 10px #0008;
-  transform: rotate(-1deg);
-}
-
-#placard.hidden {
-  display: none;
-}
-
-#placard .station {
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  font-size: clamp(10px, 2.7vw, 15px);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#placard .suspect {
-  margin-top: 5px;
-  font-size: clamp(19px, 5vw, 29px);
-  font-weight: bold;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#placard .crime {
-  margin-top: 3px;
-  font-family: Arial, sans-serif;
-  font-size: clamp(11px, 3vw, 16px);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#flash {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background: white;
-  opacity: 0;
-  pointer-events: none;
-}
-
-#flash.active {
-  animation: flash 0.35s ease-out;
-}
-
-@keyframes flash {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-#countdown {
-  position: absolute;
-  inset: 0;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  background: #0005;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 100px;
-  font-weight: bold;
-  text-shadow: 0 3px 15px black;
-}
-
-.controls {
-  display: grid;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.field {
-  text-align: left;
-}
-
-.field label {
-  display: block;
-  margin-bottom: 5px;
-  color: var(--gold);
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-
-.field .where-tag {
-  color: var(--muted);
-  font-weight: normal;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 11px;
-}
-
-.field input {
-  width: 100%;
-  padding: 12px;
-  background: var(--panel);
-  border: 1px solid #444;
-  border-radius: 4px;
-  color: white;
-  outline: none;
-}
-
-.field input:focus {
-  border-color: var(--gold);
-}
-
-button {
-  padding: 14px 18px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.primary {
-  background: var(--gold);
-  color: #151515;
-}
-
-.secondary {
-  background: #333338;
-  color: var(--cream);
-  border: 1px solid #555;
-}
-
-.danger {
-  background: var(--red);
-  color: white;
-}
-
-.toggle-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: var(--panel);
-  border: 1px solid #444;
-  border-radius: 4px;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-}
-
-.toggle-row label {
-  cursor: pointer;
-}
-
-.toggle-row input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--gold);
-}
-
-.hint {
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-#status {
-  min-height: 20px;
-  margin-top: 12px;
-  color: var(--gold);
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-}
-
-#result-screen {
-  display: none;
-}
-
-#result-title {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-#result-preview {
-  width: 100%;
-  max-height: 65vh;
-  object-fit: contain;
-  background: #080808;
-  border: 1px solid #444;
-}
-
-#individual-preview {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-#individual-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: white;
-}
-
-.result-actions {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-/* HOST MODAL OVERLAY */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 24px 16px;
-  background: rgba(10, 10, 12, 0.95);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 820px;
-  max-height: 94vh;
-  overflow-y: auto;
-  padding: 22px 20px;
-  background: #18181c;
-  border: 2px solid var(--gold);
-  border-radius: 8px;
-  text-align: left;
-}
-
-.modal-card h2 {
-  margin: 0 0 6px;
-  color: var(--gold);
-  font-size: 20px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.modal-card .sub {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  text-align: center;
-}
-
-.editor-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 20px;
-  align-items: start;
-}
-
-@media (max-width: 720px) {
-  .editor-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-.modal-grid {
-  display: grid;
-  gap: 11px;
-}
-
-.section-label {
-  margin: 6px 0 2px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #333;
-  color: var(--cream);
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-/* LIVE PREVIEW PANEL IN HOST SETUP */
-.preview-panel {
-  position: sticky;
-  top: 0;
-  padding: 14px;
-  background: #111114;
-  border: 1px solid #333;
-  border-radius: 6px;
-}
-
-.preview-panel h3 {
-  margin: 0 0 12px;
-  color: var(--gold);
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.preview-pair {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 12px;
-  align-items: start;
-}
-
-.mock-caption {
-  margin-bottom: 5px;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-/* Mock Polaroid Card */
-.mock-polaroid {
-  background: #f5f1e7;
-  padding: 6px 6px 10px;
-  border-radius: 2px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-  color: #25231e;
-  text-align: center;
-}
-
-.mock-photo-area {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  background: linear-gradient(160deg, #323238 0%, #1d1d21 100%);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 8px 6px;
-  overflow: hidden;
-}
-
-.mock-silhouette {
-  position: absolute;
-  top: 14%;
-  width: 44%;
-  height: 55%;
-  border-radius: 50% 50% 35% 35%;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.mock-placard {
-  position: relative;
-  z-index: 2;
-  width: 92%;
-  padding: 5px 4px;
-  background: #e8e4d8;
-  border: 2px solid #171717;
-  color: #161616;
-  transform: rotate(-1deg);
-}
-
-.mock-placard .mp-station {
-  font-family: Arial, sans-serif;
-  font-size: 7px;
-  font-weight: bold;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mock-placard .mp-name {
-  font-family: Georgia, serif;
-  font-size: 10px;
-  font-weight: bold;
-  text-transform: uppercase;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mock-placard .mp-crime {
-  font-family: Arial, sans-serif;
-  font-size: 7px;
-  text-transform: uppercase;
-  margin-top: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mock-polaroid-footer {
-  margin-top: 6px;
-  padding: 0 2px;
-}
-
-.mock-polaroid-footer .mpf-main {
-  font-family: Georgia, serif;
-  font-size: 8px;
-  font-weight: bold;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mock-polaroid-footer .mpf-sub {
-  font-family: Georgia, serif;
-  font-size: 7px;
-  font-style: italic;
-  text-transform: uppercase;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Mock 4-Photo Strip */
-.mock-strip {
-  background: #f1eadb;
-  padding: 5px 5px 8px;
-  border-radius: 2px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
-  color: #25231e;
-  text-align: center;
-}
-
-.mock-strip-frames {
-  display: grid;
-  gap: 3px;
-}
-
-.mock-strip-frame {
-  aspect-ratio: 4 / 5;
-  background: linear-gradient(160deg, #323238 0%, #1d1d21 100%);
-  position: relative;
-  overflow: hidden;
-}
-
-.mock-strip-frame::after {
-  content: "";
-  position: absolute;
-  top: 18%;
-  left: 28%;
-  width: 44%;
-  height: 55%;
-  border-radius: 50% 50% 35% 35%;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.mock-strip-footer {
-  margin-top: 5px;
-  padding: 0 2px;
-}
-
-.mock-strip-footer .msf-title {
-  font-family: Georgia, serif;
-  font-size: 7.5px;
-  font-weight: bold;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mock-strip-footer .msf-date {
-  font-family: Arial, sans-serif;
-  font-size: 6.5px;
-  color: #555;
-  text-transform: uppercase;
-  margin-top: 1px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.modal-error {
-  min-height: 18px;
-  color: #ff6b6b;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  text-align: center;
-}
-
-.divider {
-  height: 1px;
-  margin: 18px 0;
-  background: #333;
-}
-
-.confirm-box {
-  display: none;
-  padding: 14px;
-  background: rgba(158, 41, 41, 0.18);
-  border: 1px solid var(--red);
-  border-radius: 6px;
-  margin-top: 10px;
-}
-
-.confirm-box.open {
-  display: grid;
-  gap: 10px;
-}
-
-.confirm-box p {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  color: #f4d6d6;
-  line-height: 1.4;
-}
+:root{--bg:#111113;--panel:#1c1c20;--gold:#d4af37;--cream:#f2ead7;--muted:#99999f;--red:#9e2929}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--cream);font-family:Georgia,"Times New Roman",serif;text-align:center}
+button,input{font:inherit}
+
+header{position:relative;padding:24px 56px 12px}
+header h1{margin:0;color:var(--gold);font-size:clamp(24px,6vw,38px);letter-spacing:2px;text-transform:uppercase}
+header p{margin:8px 0 0;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+#host-settings-btn{position:absolute;top:18px;right:16px;padding:8px 12px;background:rgba(255,255,255,.06);border:1px solid #38383f;border-radius:6px;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+
+.screen{width:100%;max-width:650px;margin:0 auto;padding:12px 18px 35px}
+.camera-wrap{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#292929;border:3px solid var(--gold);border-radius:5px}
+#video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+
+#placard{position:absolute;bottom:6%;left:9%;width:82%;padding:12px 10px;background:#e8e4d8;color:#161616;border:3px solid #171717;box-shadow:0 3px 10px #0008;transform:rotate(-1deg)}
+#placard.hidden{display:none}
+#placard .station,#placard .suspect,#placard .crime{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#placard .station{font-family:Arial,sans-serif;font-weight:bold;font-size:clamp(10px,2.7vw,15px);letter-spacing:1px}
+#placard .suspect{margin-top:5px;font-size:clamp(19px,5vw,29px);font-weight:bold}
+#placard .crime{margin-top:3px;font-family:Arial,sans-serif;font-size:clamp(11px,3vw,16px)}
+
+#flash{position:fixed;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none}
+#flash.active{animation:flash .35s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+
+#countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0005;color:#fff;font-family:Arial,sans-serif;font-size:100px;font-weight:bold;text-shadow:0 3px 15px #000}
+
+.controls{display:grid;gap:12px;margin-top:18px}
+.field{text-align:left}
+.field label{display:block;margin-bottom:5px;color:var(--gold);font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.field .where-tag{color:var(--muted);font-weight:normal;text-transform:none;letter-spacing:0;font-size:11px}
+.field input{width:100%;padding:12px;background:var(--panel);border:1px solid #444;border-radius:4px;color:#fff;outline:none;font-size:16px}
+.field input:focus{border-color:var(--gold)}
+.field input:disabled{opacity:.5}
+
+button{padding:14px 18px;border:none;border-radius:4px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:var(--gold);color:#151515}
+.secondary{background:#333338;color:var(--cream);border:1px solid #555}
+.danger{background:var(--red);color:#fff}
+
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:var(--panel);border:1px solid #444;border-radius:4px;font-family:Arial,sans-serif;font-size:13px}
+.toggle-row label{cursor:pointer}
+.toggle-row input{width:20px;height:20px;accent-color:var(--gold)}
+
+.hint{margin:0;color:var(--muted);font-family:Arial,sans-serif;font-size:12px;line-height:1.5}
+#status{min-height:20px;margin-top:12px;color:var(--gold);font-family:Arial,sans-serif;font-size:13px}
+
+#result-screen{display:none}
+#result-title{color:var(--gold);text-transform:uppercase;letter-spacing:2px}
+#result-preview{width:100%;max-height:65vh;object-fit:contain;background:#080808;border:1px solid #444}
+#individual-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#individual-preview img{display:block;width:100%;height:auto;background:#fff}
+.result-actions{display:grid;gap:10px;margin:18px 0 12px}
+
+/* HOST MODAL */
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;background:rgba(10,10,12,.95);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:820px;max-height:94vh;max-height:94dvh;overflow-y:auto;padding:22px 20px;background:#18181c;border:2px solid var(--gold);border-radius:8px;text-align:left}
+.modal-card h2{margin:0 0 6px;color:var(--gold);font-size:20px;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
+.modal-card .sub{margin:0 0 18px;color:var(--muted);font-family:Arial,sans-serif;font-size:12px;text-align:center}
+
+.editor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+@media (max-width:720px){
+  .editor-layout{grid-template-columns:1fr}
+  .preview-panel{order:-1;position:static!important}
+}
+
+.modal-grid{display:grid;gap:11px}
+.section-label{margin:6px 0 2px;padding-bottom:4px;border-bottom:1px solid #333;color:var(--cream);font-family:Arial,sans-serif;font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}
+
+/* LIVE PREVIEW PANEL */
+.preview-panel{position:sticky;top:0;padding:14px;background:#111114;border:1px solid #333;border-radius:6px}
+.preview-panel h3{margin:0 0 12px;color:var(--gold);font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
+.preview-pair{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:start}
+.mock-caption{margin-bottom:5px;color:var(--muted);font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;text-align:center}
+
+.mock-polaroid{background:#f5f1e7;padding:6px 6px 10px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.6);color:#25231e;text-align:center}
+.mock-photo-area{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#323238 0%,#1d1d21 100%);display:flex;align-items:flex-end;justify-content:center;padding:8px 6px;overflow:hidden}
+.mock-silhouette{position:absolute;top:14%;width:44%;height:55%;border-radius:50% 50% 35% 35%;background:rgba(255,255,255,.08)}
+.mock-placard{position:relative;z-index:2;width:92%;padding:5px 4px;background:#e8e4d8;border:2px solid #171717;color:#161616;transform:rotate(-1deg)}
+.mock-placard .mp-station,.mock-placard .mp-name,.mock-placard .mp-crime,
+.mock-polaroid-footer div,.mock-strip-footer div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.mock-placard .mp-station{font-family:Arial,sans-serif;font-size:7px;font-weight:bold}
+.mock-placard .mp-name{font-family:Georgia,serif;font-size:10px;font-weight:bold;margin-top:2px}
+.mock-placard .mp-crime{font-family:Arial,sans-serif;font-size:7px;margin-top:1px}
+.mock-polaroid-footer{margin-top:6px;padding:0 2px}
+.mock-polaroid-footer .mpf-main{font-family:Georgia,serif;font-size:8px;font-weight:bold}
+.mock-polaroid-footer .mpf-sub{font-family:Georgia,serif;font-size:7px;font-style:italic;margin-top:2px}
+
+.mock-strip{background:#f1eadb;padding:5px 5px 8px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.6);color:#25231e;text-align:center}
+.mock-strip-frames{display:grid;gap:3px}
+.mock-strip-frame{aspect-ratio:4/5;background:linear-gradient(160deg,#323238 0%,#1d1d21 100%);position:relative;overflow:hidden}
+.mock-strip-frame::after{content:"";position:absolute;top:18%;left:28%;width:44%;height:55%;border-radius:50% 50% 35% 35%;background:rgba(255,255,255,.08)}
+.mock-strip-footer{margin-top:5px;padding:0 2px}
+.mock-strip-footer .msf-title{font-family:Georgia,serif;font-size:7.5px;font-weight:bold}
+.mock-strip-footer .msf-date{font-family:Arial,sans-serif;font-size:6.5px;color:#555;margin-top:1px}
+
+.modal-error{min-height:18px;color:#ff6b6b;font-family:Arial,sans-serif;font-size:12px;text-align:center}
+.divider{height:1px;margin:18px 0;background:#333}
+.confirm-box{display:none;padding:14px;background:rgba(158,41,41,.18);border:1px solid var(--red);border-radius:6px;margin-top:10px}
+.confirm-box.open{display:grid;gap:10px}
+.confirm-box p{margin:0;font-family:Arial,sans-serif;font-size:12px;color:#f4d6d6;line-height:1.4}
 </style>
 </head>
 
@@ -661,30 +142,22 @@ button:disabled {
 
     <div class="field">
       <label for="suspect-name">Suspect name</label>
-      <input id="suspect-name" type="text"
-        placeholder="Enter your name" maxlength="35">
+      <input id="suspect-name" type="text" placeholder="Enter your name" maxlength="35">
     </div>
 
     <div class="field">
       <label for="suspect-crime">Crime / charge</label>
-      <input id="suspect-crime" type="text"
-        placeholder="Enter your alleged offence" maxlength="55">
+      <input id="suspect-crime" type="text" placeholder="Enter your alleged offence" maxlength="55">
     </div>
 
     <div class="toggle-row">
-      <label for="placard-toggle">
-        Display placard in photographs
-      </label>
+      <label for="placard-toggle">Display placard in photographs</label>
       <input id="placard-toggle" type="checkbox" checked>
     </div>
+    <p class="hint">Placard on: four polaroid-style photos. Placard off: one photo strip.</p>
 
-    <button id="start-btn" class="primary" disabled>
-      Take my mugshot
-    </button>
-
-    <button id="retry-camera" class="secondary" style="display:none">
-      Retry camera
-    </button>
+    <button id="start-btn" class="primary" disabled>Take my mugshot</button>
+    <button id="retry-camera" class="secondary" style="display:none">Retry camera</button>
 
     <div id="status">Starting camera...</div>
 
@@ -708,33 +181,23 @@ button:disabled {
   <div id="individual-preview"></div>
 
   <div class="result-actions">
-    <button id="share-btn" class="primary">
-      Share photographs
-    </button>
-
-    <button id="download-btn" class="secondary">
-      Download photographs
-    </button>
-
-    <button id="retake-btn" class="secondary">
-      Retake photographs
-    </button>
-
-    <button id="next-guest-btn" class="danger">
-      Next guest
-    </button>
+    <button id="share-btn" class="primary">Share photographs</button>
+    <button id="download-btn" class="secondary">Download photographs</button>
+    <button id="retake-btn" class="secondary">Retake photographs</button>
+    <button id="next-guest-btn" class="danger">Next guest</button>
   </div>
 
+  <p class="hint">On iPhone, if downloads are blocked, use Share, or press and hold a photo to save it.</p>
   <p id="share-status" class="hint"></p>
 
 </section>
 
 <!-- HOST LOCK & SETUP MODAL -->
 <div id="host-modal" class="modal-backdrop">
-  <div class="modal-card">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Host settings">
 
     <!-- STEP A: PASSCODE ENTRY -->
-    <div id="lock-view" style="max-width: 400px; margin: 0 auto;">
+    <div id="lock-view" style="max-width:400px;margin:0 auto;">
       <h2>Host Access</h2>
       <p class="sub" id="lock-reason">Enter host passcode to configure this event.</p>
       <div class="modal-grid">
@@ -748,14 +211,14 @@ button:disabled {
       </div>
     </div>
 
-    <!-- STEP B: TEMPLATE EDITOR WITH LIVE OUTPUT PREVIEWS -->
+    <!-- STEP B: TEMPLATE EDITOR WITH LIVE PREVIEWS -->
     <div id="editor-view" style="display:none;">
       <h2>Event Template Setup</h2>
       <p class="sub">Edit party-specific text to see live previews of the final Polaroid and Photo Strip outputs.</p>
 
       <div class="editor-layout">
 
-        <!-- LEFT COLUMN: LABELED INPUT FIELDS -->
+        <!-- LEFT: INPUT FIELDS -->
         <div class="modal-grid">
           <div class="section-label">1. Placard &amp; Polaroid Outputs</div>
 
@@ -792,12 +255,11 @@ button:disabled {
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: LIVE OUTPUT PREVIEWS -->
+        <!-- RIGHT: LIVE PREVIEWS -->
         <div class="preview-panel">
           <h3>Live Final Output Preview</h3>
 
           <div class="preview-pair">
-            <!-- Polaroid Live Preview -->
             <div>
               <div class="mock-caption">With Placard (Polaroid)</div>
               <div class="mock-polaroid">
@@ -816,7 +278,6 @@ button:disabled {
               </div>
             </div>
 
-            <!-- 4-Photo Strip Live Preview -->
             <div>
               <div class="mock-caption">Placard Hidden (Strip)</div>
               <div class="mock-strip">
@@ -834,7 +295,7 @@ button:disabled {
             </div>
           </div>
 
-          <p class="hint" style="margin: 12px 0 0; font-size: 11px;">
+          <p class="hint" style="margin:12px 0 0;font-size:11px;">
             Left: Individual Polaroid output when placard is enabled.<br>
             Right: 4-photo strip output when placard is hidden.
           </p>
@@ -842,22 +303,17 @@ button:disabled {
 
       </div>
 
-      <div class="modal-grid" style="margin-top: 18px;">
+      <div class="modal-grid" style="margin-top:18px;">
         <button id="save-template-btn" class="primary" type="button">Save &amp; Launch Booth</button>
         <button id="close-editor-btn" class="secondary" type="button">Close Without Saving</button>
       </div>
 
       <div class="divider"></div>
 
-      <!-- DOUBLE-CONFIRMED PASSWORD-LOCKED RESET -->
-      <button id="init-reset-btn" class="danger" style="width:100%;" type="button">
-        Reset Event Template
-      </button>
+      <button id="init-reset-btn" class="danger" style="width:100%;" type="button">Reset Event Template</button>
 
       <div id="reset-confirm-box" class="confirm-box">
-        <p>
-          <strong>Confirm Template Reset:</strong> This will erase the saved event template and return to initial setup. Enter host passcode again to confirm.
-        </p>
+        <p><strong>Confirm Template Reset:</strong> This will erase the saved event template and return to initial setup. Enter host passcode again to confirm.</p>
         <div class="field">
           <label for="reset-pin-input">Confirm Passcode</label>
           <input id="reset-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" placeholder="••••••" maxlength="10">
@@ -872,6 +328,7 @@ button:disabled {
 </div>
 
 <script>
+// NOTE: this passcode is visible in the page source. Fine for a party, not real security.
 const HOST_PASSCODE = "271205";
 const STORAGE_KEY = "mugshot_booth_event_template_v3";
 
@@ -887,51 +344,55 @@ const DEFAULT_TEMPLATE = {
 let activeTemplate = { ...DEFAULT_TEMPLATE };
 let isInitialSetup = false;
 
-const video = document.getElementById("video");
-const startBtn = document.getElementById("start-btn");
-const retryBtn = document.getElementById("retry-camera");
-const countdown = document.getElementById("countdown");
-const flash = document.getElementById("flash");
-const placard = document.getElementById("placard");
-const shareStatus = document.getElementById("share-status");
+const $ = id => document.getElementById(id);
 
-const captureScreen = document.getElementById("capture-screen");
-const resultScreen = document.getElementById("result-screen");
+const video = $("video");
+const startBtn = $("start-btn");
+const retryBtn = $("retry-camera");
+const countdown = $("countdown");
+const flash = $("flash");
+const placard = $("placard");
+const shareStatus = $("share-status");
+const statusEl = $("status");
+const hostBtn = $("host-settings-btn");
 
-const toggle = document.getElementById("placard-toggle");
-const nameInput = document.getElementById("suspect-name");
-const crimeInput = document.getElementById("suspect-crime");
+const captureScreen = $("capture-screen");
+const resultScreen = $("result-screen");
 
-const placardStation = document.getElementById("placard-station");
-const placardName = document.getElementById("placard-name");
-const placardCrime = document.getElementById("placard-crime");
+const toggle = $("placard-toggle");
+const nameInput = $("suspect-name");
+const crimeInput = $("suspect-crime");
 
-const resultPreview = document.getElementById("result-preview");
-const individualPreview = document.getElementById("individual-preview");
-const stripPreview = document.getElementById("strip-preview");
+const placardStation = $("placard-station");
+const placardName = $("placard-name");
+const placardCrime = $("placard-crime");
+
+const resultPreview = $("result-preview");
+const individualPreview = $("individual-preview");
+const stripPreview = $("strip-preview");
 
 // Modal elements
-const hostModal = document.getElementById("host-modal");
-const lockView = document.getElementById("lock-view");
-const editorView = document.getElementById("editor-view");
-const lockReason = document.getElementById("lock-reason");
-const hostPinInput = document.getElementById("host-pin-input");
-const pinError = document.getElementById("pin-error");
-const cancelLockBtn = document.getElementById("cancel-lock-btn");
-const closeEditorBtn = document.getElementById("close-editor-btn");
-const resetConfirmBox = document.getElementById("reset-confirm-box");
-const resetPinInput = document.getElementById("reset-pin-input");
-const resetError = document.getElementById("reset-error");
-const confirmResetBtn = document.getElementById("confirm-reset-btn");
+const hostModal = $("host-modal");
+const lockView = $("lock-view");
+const editorView = $("editor-view");
+const lockReason = $("lock-reason");
+const hostPinInput = $("host-pin-input");
+const pinError = $("pin-error");
+const cancelLockBtn = $("cancel-lock-btn");
+const closeEditorBtn = $("close-editor-btn");
+const resetConfirmBox = $("reset-confirm-box");
+const resetPinInput = $("reset-pin-input");
+const resetError = $("reset-error");
+const confirmResetBtn = $("confirm-reset-btn");
 
-// Editor Inputs
+// Editor inputs
 const cfgFields = {
-  station: document.getElementById("cfg-station"),
-  polaroidSub: document.getElementById("cfg-polaroid-sub"),
-  defaultName: document.getElementById("cfg-default-name"),
-  defaultCrime: document.getElementById("cfg-default-crime"),
-  stripTitle: document.getElementById("cfg-strip-title"),
-  stripDate: document.getElementById("cfg-strip-date")
+  station: $("cfg-station"),
+  polaroidSub: $("cfg-polaroid-sub"),
+  defaultName: $("cfg-default-name"),
+  defaultCrime: $("cfg-default-crime"),
+  stripTitle: $("cfg-strip-title"),
+  stripDate: $("cfg-strip-date")
 };
 
 let cameraStream = null;
@@ -940,12 +401,9 @@ let outputFiles = [];
 let outputUrls = [];
 let outputMode = "strip";
 let busy = false;
+let wakeLock = null;
 
-function syncStartButtonState() {
-  const track = cameraStream?.getVideoTracks()[0];
-  startBtn.disabled = !track || track.readyState !== "live";
-}
-
+// ---------- TEMPLATE ----------
 function applyTemplate(tpl) {
   activeTemplate = { ...DEFAULT_TEMPLATE, ...tpl };
   placardStation.textContent = activeTemplate.station || DEFAULT_TEMPLATE.station;
@@ -953,21 +411,15 @@ function applyTemplate(tpl) {
 }
 
 function updateLiveSetupPreviews() {
-  const stationVal = cfgFields.station.value.trim() || DEFAULT_TEMPLATE.station;
-  const polaroidSubVal = cfgFields.polaroidSub.value.trim() || DEFAULT_TEMPLATE.polaroidSub;
-  const defNameVal = cfgFields.defaultName.value.trim() || DEFAULT_TEMPLATE.defaultName;
-  const defCrimeVal = cfgFields.defaultCrime.value.trim() || DEFAULT_TEMPLATE.defaultCrime;
-  const stripTitleVal = cfgFields.stripTitle.value.trim() || DEFAULT_TEMPLATE.stripTitle;
-  const stripDateVal = cfgFields.stripDate.value.trim() || DEFAULT_TEMPLATE.stripDate;
+  const v = key => cfgFields[key].value.trim() || DEFAULT_TEMPLATE[key];
 
-  document.getElementById("prev-mp-station").textContent = stationVal;
-  document.getElementById("prev-mp-name").textContent = defNameVal;
-  document.getElementById("prev-mp-crime").textContent = defCrimeVal;
-  document.getElementById("prev-mpf-main").textContent = stationVal;
-  document.getElementById("prev-mpf-sub").textContent = polaroidSubVal;
-
-  document.getElementById("prev-msf-title").textContent = stripTitleVal;
-  document.getElementById("prev-msf-date").textContent = stripDateVal;
+  $("prev-mp-station").textContent = v("station");
+  $("prev-mp-name").textContent = v("defaultName");
+  $("prev-mp-crime").textContent = v("defaultCrime");
+  $("prev-mpf-main").textContent = v("station");
+  $("prev-mpf-sub").textContent = v("polaroidSub");
+  $("prev-msf-title").textContent = v("stripTitle");
+  $("prev-msf-date").textContent = v("stripDate");
 }
 
 Object.values(cfgFields).forEach(input => {
@@ -975,13 +427,16 @@ Object.values(cfgFields).forEach(input => {
 });
 
 function populateEditorFields(tpl) {
-  cfgFields.station.value = tpl.station || "";
-  cfgFields.polaroidSub.value = tpl.polaroidSub || "";
-  cfgFields.defaultName.value = tpl.defaultName || "";
-  cfgFields.defaultCrime.value = tpl.defaultCrime || "";
-  cfgFields.stripTitle.value = tpl.stripTitle || "";
-  cfgFields.stripDate.value = tpl.stripDate || "";
+  Object.keys(cfgFields).forEach(key => {
+    cfgFields[key].value = tpl[key] || "";
+  });
   updateLiveSetupPreviews();
+}
+
+function showEditor() {
+  populateEditorFields(activeTemplate);
+  lockView.style.display = "none";
+  editorView.style.display = "block";
 }
 
 function openHostModal(initialMode) {
@@ -996,7 +451,7 @@ function openHostModal(initialMode) {
   editorView.style.display = "none";
 
   lockReason.textContent = initialMode
-    ? "Initial setup locked. Enter host passcode (271205) to configure event text."
+    ? "Initial setup locked. Enter host passcode to configure this event."
     : "Enter host passcode to edit event text or reset template.";
 
   cancelLockBtn.style.display = initialMode ? "none" : "block";
@@ -1014,8 +469,7 @@ function checkSavedTemplate() {
       openHostModal(true);
       return;
     }
-    const parsed = JSON.parse(raw);
-    applyTemplate(parsed);
+    applyTemplate(JSON.parse(raw));
   } catch (err) {
     console.error("Storage read error:", err);
     applyTemplate(DEFAULT_TEMPLATE);
@@ -1023,11 +477,9 @@ function checkSavedTemplate() {
   }
 }
 
-document.getElementById("host-settings-btn").addEventListener("click", () => {
-  openHostModal(false);
-});
+hostBtn.addEventListener("click", () => openHostModal(false));
 
-document.getElementById("unlock-btn").addEventListener("click", () => {
+$("unlock-btn").addEventListener("click", () => {
   if (hostPinInput.value.trim() !== HOST_PASSCODE) {
     pinError.textContent = "Incorrect passcode.";
     hostPinInput.value = "";
@@ -1035,54 +487,48 @@ document.getElementById("unlock-btn").addEventListener("click", () => {
     return;
   }
   pinError.textContent = "";
-  populateEditorFields(activeTemplate);
-  lockView.style.display = "none";
-  editorView.style.display = "block";
+  showEditor();
 });
 
-hostPinInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    document.getElementById("unlock-btn").click();
-  }
+hostPinInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") $("unlock-btn").click();
 });
 
 cancelLockBtn.addEventListener("click", () => {
-  if (!isInitialSetup) {
-    hostModal.classList.remove("open");
-  }
+  if (!isInitialSetup) hostModal.classList.remove("open");
 });
 
 closeEditorBtn.addEventListener("click", () => {
-  if (!isInitialSetup) {
-    hostModal.classList.remove("open");
-  }
+  if (!isInitialSetup) hostModal.classList.remove("open");
 });
 
-document.getElementById("save-template-btn").addEventListener("click", () => {
-  const newTemplate = {
-    station: cfgFields.station.value.trim() || DEFAULT_TEMPLATE.station,
-    polaroidSub: cfgFields.polaroidSub.value.trim() || DEFAULT_TEMPLATE.polaroidSub,
-    defaultName: cfgFields.defaultName.value.trim() || DEFAULT_TEMPLATE.defaultName,
-    defaultCrime: cfgFields.defaultCrime.value.trim() || DEFAULT_TEMPLATE.defaultCrime,
-    stripTitle: cfgFields.stripTitle.value.trim() || DEFAULT_TEMPLATE.stripTitle,
-    stripDate: cfgFields.stripDate.value.trim() || DEFAULT_TEMPLATE.stripDate
-  };
+$("save-template-btn").addEventListener("click", () => {
+  const newTemplate = {};
+  Object.keys(cfgFields).forEach(key => {
+    newTemplate[key] = cfgFields[key].value.trim() || DEFAULT_TEMPLATE[key];
+  });
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(newTemplate));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newTemplate));
+  } catch (err) {
+    console.error("Storage write error:", err);
+    alert("Couldn't save to this device. The template will apply until you reload.");
+  }
+
   applyTemplate(newTemplate);
   isInitialSetup = false;
   hostModal.classList.remove("open");
 });
 
-// Double-confirmed password-locked reset
-document.getElementById("init-reset-btn").addEventListener("click", () => {
+// Double-confirmed, passcode-locked reset
+$("init-reset-btn").addEventListener("click", () => {
   resetError.textContent = "";
   resetPinInput.value = "";
   resetConfirmBox.classList.add("open");
   setTimeout(() => resetPinInput.focus(), 100);
 });
 
-document.getElementById("cancel-reset-btn").addEventListener("click", () => {
+$("cancel-reset-btn").addEventListener("click", () => {
   resetConfirmBox.classList.remove("open");
   resetPinInput.value = "";
   resetError.textContent = "";
@@ -1096,20 +542,21 @@ confirmResetBtn.addEventListener("click", () => {
     return;
   }
 
-  localStorage.removeItem(STORAGE_KEY);
+  try { localStorage.removeItem(STORAGE_KEY); } catch (err) { console.error(err); }
   nameInput.value = "";
   crimeInput.value = "";
   applyTemplate(DEFAULT_TEMPLATE);
+
+  // Host just authenticated: go straight to the editor in initial-setup mode
   openHostModal(true);
+  showEditor();
 });
 
-resetPinInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    confirmResetBtn.click();
-  }
+resetPinInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") confirmResetBtn.click();
 });
 
-// Update the live placard
+// ---------- LIVE PLACARD ----------
 function updatePlacard() {
   placardName.textContent =
     nameInput.value.trim() || activeTemplate.defaultName || DEFAULT_TEMPLATE.defaultName;
@@ -1125,12 +572,46 @@ toggle.addEventListener("change", () => {
   placard.classList.toggle("hidden", !toggle.checked);
 });
 
-// CAMERA
+// ---------- WAKE LOCK ----------
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  } catch (err) {
+    console.warn("Wake lock unavailable:", err);
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && cameraStream) {
+    requestWakeLock();
+    video.play().catch(() => {});
+  }
+});
+
+// ---------- CAMERA ----------
+function cameraIsLive() {
+  const track = cameraStream && cameraStream.getVideoTracks()[0];
+  return !!track && track.readyState === "live" && video.videoWidth > 0;
+}
+
+function refreshCameraState() {
+  const live = cameraIsLive();
+  startBtn.disabled = !live || busy;
+  retryBtn.style.display = live ? "none" : "block";
+  if (live) {
+    video.play().catch(() => {});
+  } else {
+    statusEl.textContent = "Camera disconnected. Please retry.";
+  }
+}
+
 async function initCamera() {
   startBtn.disabled = true;
   retryBtn.style.display = "none";
-  document.getElementById("status").textContent =
-    "Requesting camera access...";
+  statusEl.textContent = "Requesting camera access...";
 
   if (cameraStream) {
     cameraStream.getTracks().forEach(track => track.stop());
@@ -1138,8 +619,7 @@ async function initCamera() {
   }
 
   try {
-    if (!navigator.mediaDevices ||
-        !navigator.mediaDevices.getUserMedia) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       throw new Error("Camera access requires HTTPS or localhost.");
     }
 
@@ -1159,33 +639,21 @@ async function initCamera() {
         resolve();
         return;
       }
-
       video.onloadedmetadata = resolve;
       video.onerror = reject;
     });
 
     await video.play();
 
-    document.getElementById("status").textContent =
-      "Camera ready. You're under arrest.";
+    statusEl.textContent = "Camera ready. You're under arrest.";
+    startBtn.disabled = false;
+    requestWakeLock();
 
-    syncStartButtonState();
-
-    cameraStream.getVideoTracks()[0].addEventListener(
-      "ended", () => {
-        startBtn.disabled = true;
-        document.getElementById("status").textContent =
-          "Camera disconnected. Please retry.";
-        retryBtn.style.display = "block";
-      }
-    );
+    cameraStream.getVideoTracks()[0].addEventListener("ended", refreshCameraState);
 
   } catch (error) {
     console.error(error);
-
-    document.getElementById("status").textContent =
-      "Camera unavailable: " + error.message;
-
+    statusEl.textContent = "Camera unavailable: " + error.message;
     retryBtn.style.display = "block";
     startBtn.disabled = true;
   }
@@ -1193,7 +661,7 @@ async function initCamera() {
 
 retryBtn.addEventListener("click", initCamera);
 
-// CANVAS HELPERS
+// ---------- CANVAS HELPERS ----------
 function createCanvas(width, height) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -1205,10 +673,7 @@ function drawCover(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
   const sourceRatio = sw / sh;
   const targetRatio = dw / dh;
 
-  let cropX = sx;
-  let cropY = sy;
-  let cropW = sw;
-  let cropH = sh;
+  let cropX = sx, cropY = sy, cropW = sw, cropH = sh;
 
   if (sourceRatio > targetRatio) {
     cropW = sh * targetRatio;
@@ -1218,11 +683,7 @@ function drawCover(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
     cropY = sy + (sh - cropH) / 2;
   }
 
-  ctx.drawImage(
-    source,
-    cropX, cropY, cropW, cropH,
-    dx, dy, dw, dh
-  );
+  ctx.drawImage(source, cropX, cropY, cropW, cropH, dx, dy, dw, dh);
 }
 
 function canvasToBlob(canvas) {
@@ -1232,33 +693,6 @@ function canvasToBlob(canvas) {
       else reject(new Error("Could not generate photograph."));
     }, "image/jpeg", 0.94);
   });
-}
-
-// CAPTURE ONE FRAME
-function captureFrame() {
-  const canvas = createCanvas(1200, 1500);
-  const ctx = canvas.getContext("2d");
-
-  ctx.save();
-  ctx.translate(canvas.width, 0);
-  ctx.scale(-1, 1);
-
-  drawCover(
-    ctx,
-    video,
-    0, 0,
-    video.videoWidth, video.videoHeight,
-    0, 0,
-    canvas.width, canvas.height
-  );
-
-  ctx.restore();
-
-  if (toggle.checked) {
-    drawPhotoPlacard(ctx, canvas.width, canvas.height);
-  }
-
-  return canvas;
 }
 
 function drawFitText(ctx, text, x, y, maxWidth, fontSize, fontFamily = "Arial", fontStyle = "bold") {
@@ -1279,14 +713,12 @@ function drawPhotoPlacard(ctx, width, height) {
   const py = height - ph - 65;
 
   ctx.save();
-
   ctx.translate(width / 2, py + ph / 2);
   ctx.rotate(-0.012);
 
   ctx.fillStyle = "#e8e4d8";
   ctx.strokeStyle = "#171717";
   ctx.lineWidth = 9;
-
   ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
   ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
 
@@ -1305,15 +737,32 @@ function drawPhotoPlacard(ctx, width, height) {
   ctx.restore();
 }
 
-// POLAROID OUTPUT
+// Capture one frame. Placard state is passed in so it can't change mid-sequence.
+function captureFrame(withPlacard) {
+  const canvas = createCanvas(1200, 1500);
+  const ctx = canvas.getContext("2d");
+
+  ctx.save();
+  ctx.translate(canvas.width, 0);
+  ctx.scale(-1, 1);
+  drawCover(ctx, video, 0, 0, video.videoWidth, video.videoHeight, 0, 0, canvas.width, canvas.height);
+  ctx.restore();
+
+  if (withPlacard) drawPhotoPlacard(ctx, canvas.width, canvas.height);
+
+  return canvas;
+}
+
+// ---------- OUTPUTS ----------
+// Frame is 4:5 (1200x1500), drawn at 1130x1413 so faces keep their proportions.
 async function buildPolaroid(frame) {
-  const canvas = createCanvas(1200, 1550);
+  const canvas = createCanvas(1200, 1650);
   const ctx = canvas.getContext("2d");
 
   ctx.fillStyle = "#f5f1e7";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.drawImage(frame, 35, 35, 1130, 1320);
+  ctx.drawImage(frame, 35, 35, 1130, 1413);
 
   ctx.fillStyle = "#25231e";
   ctx.textAlign = "center";
@@ -1322,27 +771,19 @@ async function buildPolaroid(frame) {
   drawFitText(
     ctx,
     (activeTemplate.station || DEFAULT_TEMPLATE.station).toUpperCase(),
-    600, 1400,
-    1100,
-    39,
-    "Georgia",
-    "bold"
+    600, 1510, 1100, 39, "Georgia", "bold"
   );
 
   drawFitText(
     ctx,
     (activeTemplate.polaroidSub || DEFAULT_TEMPLATE.polaroidSub).toUpperCase(),
-    600, 1460,
-    1100,
-    32,
-    "Georgia",
-    "italic"
+    600, 1575, 1100, 32, "Georgia", "italic"
   );
 
   return canvasToBlob(canvas);
 }
 
-// FOUR-PHOTO STRIP WITH CUSTOM TITLE & DATE FOOTER
+// Four-photo strip with custom title and date footer
 async function buildPhotoStrip(frames) {
   const photoWidth = 800;
   const photoHeight = 1000;
@@ -1354,7 +795,6 @@ async function buildPhotoStrip(frames) {
     photoWidth + margin * 2,
     photoHeight * 4 + gap * 3 + margin * 2 + footerHeight
   );
-
   const ctx = canvas.getContext("2d");
 
   ctx.fillStyle = "#f1eadb";
@@ -1365,7 +805,7 @@ async function buildPhotoStrip(frames) {
     ctx.drawImage(frame, margin, y, photoWidth, photoHeight);
   });
 
-  const footerCenterY = margin + (photoHeight * 4) + (gap * 3) + (footerHeight / 2) + 8;
+  const footerCenterY = margin + photoHeight * 4 + gap * 3 + footerHeight / 2 + 8;
 
   ctx.fillStyle = "#25231e";
   ctx.textAlign = "center";
@@ -1374,42 +814,81 @@ async function buildPhotoStrip(frames) {
   drawFitText(
     ctx,
     (activeTemplate.stripTitle || DEFAULT_TEMPLATE.stripTitle).toUpperCase(),
-    canvas.width / 2,
-    footerCenterY - 22,
-    photoWidth - 20,
-    42,
-    "Georgia",
-    "bold"
+    canvas.width / 2, footerCenterY - 22, photoWidth - 20, 42, "Georgia", "bold"
   );
 
   ctx.fillStyle = "#5c574e";
   drawFitText(
     ctx,
     (activeTemplate.stripDate || DEFAULT_TEMPLATE.stripDate).toUpperCase(),
-    canvas.width / 2,
-    footerCenterY + 28,
-    photoWidth - 20,
-    24,
-    "Arial",
-    "normal"
+    canvas.width / 2, footerCenterY + 28, photoWidth - 20, 24, "Arial", "normal"
   );
 
   return canvasToBlob(canvas);
 }
 
-// COUNTDOWN
-function wait(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
+function safeName(text, fallback) {
+  return (text || "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || fallback;
 }
+
+async function createOutputs() {
+  outputFiles = [];
+  outputUrls.forEach(url => URL.revokeObjectURL(url));
+  outputUrls = [];
+
+  individualPreview.innerHTML = "";
+
+  if (outputMode === "polaroids") {
+    const prefix = safeName(activeTemplate.station, "Photo-Booth");
+
+    $("result-title").textContent = "Your booking photographs";
+    stripPreview.style.display = "none";
+    individualPreview.style.display = "grid";
+
+    for (let i = 0; i < capturedFrames.length; i++) {
+      const blob = await buildPolaroid(capturedFrames[i]);
+
+      outputFiles.push(new File([blob], `${prefix}-Mugshot-${i + 1}.jpg`, { type: "image/jpeg" }));
+
+      const url = URL.createObjectURL(blob);
+      outputUrls.push(url);
+
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = `Booking photograph ${i + 1}`;
+      individualPreview.appendChild(img);
+    }
+
+  } else {
+    const prefix = safeName(activeTemplate.stripTitle || activeTemplate.station, "Photo-Booth");
+
+    $("result-title").textContent = "Your photobooth strip";
+    individualPreview.style.display = "none";
+    stripPreview.style.display = "block";
+
+    const blob = await buildPhotoStrip(capturedFrames);
+
+    outputFiles.push(new File([blob], `${prefix}-Photo-Strip.jpg`, { type: "image/jpeg" }));
+
+    const url = URL.createObjectURL(blob);
+    outputUrls.push(url);
+    resultPreview.src = url;
+  }
+}
+
+// ---------- COUNTDOWN / FLASH ----------
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function runCountdown(seconds) {
   countdown.style.display = "flex";
+  countdown.style.fontSize = "100px";
 
   for (let i = seconds; i > 0; i--) {
     countdown.textContent = i;
     await wait(1000);
   }
 
+  countdown.style.fontSize = "clamp(40px, 14vw, 72px)";
   countdown.textContent = "SMILE";
   await wait(500);
 
@@ -1422,35 +901,36 @@ function triggerFlash() {
   flash.classList.add("active");
 }
 
-// CAPTURE SEQUENCE
+// ---------- CAPTURE SEQUENCE ----------
+const lockables = [nameInput, crimeInput, toggle, hostBtn];
+const setLocked = state => lockables.forEach(el => { el.disabled = state; });
+
 async function startCapture() {
   if (busy) return;
 
-  if (!cameraStream ||
-      cameraStream.getVideoTracks().length === 0 ||
-      cameraStream.getVideoTracks()[0].readyState !== "live") {
-    document.getElementById("status").textContent =
-      "Camera is not ready.";
+  if (!cameraIsLive()) {
+    statusEl.textContent = "Camera is not ready.";
+    refreshCameraState();
     return;
   }
 
   busy = true;
+  setLocked(true);
   startBtn.disabled = true;
   capturedFrames = [];
 
   updatePlacard();
 
-  const placardWasVisible = toggle.checked;
-  outputMode = placardWasVisible ? "polaroids" : "strip";
+  const withPlacard = toggle.checked;
+  outputMode = withPlacard ? "polaroids" : "strip";
 
-  document.getElementById("status").textContent =
-    "Your booking photographs are being taken...";
+  statusEl.textContent = "Your booking photographs are being taken...";
 
   try {
     for (let i = 0; i < 4; i++) {
       await runCountdown(3);
       triggerFlash();
-      capturedFrames.push(captureFrame());
+      capturedFrames.push(captureFrame(withPlacard));
       await wait(850);
     }
 
@@ -1459,119 +939,53 @@ async function startCapture() {
     captureScreen.style.display = "none";
     resultScreen.style.display = "block";
 
-    document.getElementById("status").textContent =
-      "Booking complete.";
+    statusEl.textContent = "Booking complete.";
 
   } catch (error) {
     console.error(error);
-
-    document.getElementById("status").textContent =
-      "Something went wrong: " + error.message;
+    countdown.style.display = "none";
+    statusEl.textContent = "Something went wrong: " + error.message;
 
   } finally {
     busy = false;
-    syncStartButtonState();
+    setLocked(false);
+    refreshCameraState();
   }
 }
 
 startBtn.addEventListener("click", startCapture);
 
-// GENERATE OUTPUTS
-async function createOutputs() {
-  outputFiles = [];
-  outputUrls.forEach(url => URL.revokeObjectURL(url));
-  outputUrls = [];
-
-  individualPreview.innerHTML = "";
-  const safePrefix = (activeTemplate.stripTitle || activeTemplate.station || "Photo-Booth")
-    .replace(/[^a-z0-9]+/gi, "-")
-    .replace(/^-|-$/g, "") || "Photo-Booth";
-
-  if (outputMode === "polaroids") {
-    document.getElementById("result-title").textContent =
-      "Your booking photographs";
-
-    stripPreview.style.display = "none";
-    individualPreview.style.display = "grid";
-
-    for (let i = 0; i < capturedFrames.length; i++) {
-      const blob = await buildPolaroid(capturedFrames[i]);
-
-      outputFiles.push(new File(
-        [blob],
-        `${safePrefix}-Mugshot-${i + 1}.jpg`,
-        { type: "image/jpeg" }
-      ));
-
-      const url = URL.createObjectURL(blob);
-      outputUrls.push(url);
-
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = `Booking photograph ${i + 1}`;
-
-      individualPreview.appendChild(img);
-    }
-
-  } else {
-    document.getElementById("result-title").textContent =
-      "Your photobooth strip";
-
-    individualPreview.style.display = "none";
-    stripPreview.style.display = "block";
-
-    const blob = await buildPhotoStrip(capturedFrames);
-
-    outputFiles.push(new File(
-      [blob],
-      `${safePrefix}-Photo-Strip.jpg`,
-      { type: "image/jpeg" }
-    ));
-
-    const url = URL.createObjectURL(blob);
-    outputUrls.push(url);
-
-    resultPreview.src = url;
-  }
-}
-
-// SHARE
-document.getElementById("share-btn").addEventListener("click", async () => {
+// ---------- SHARE / DOWNLOAD ----------
+$("share-btn").addEventListener("click", async () => {
   if (!outputFiles.length) return;
 
-  try {
-    if (navigator.share &&
-        navigator.canShare &&
-        navigator.canShare({ files: outputFiles })) {
+  const label = activeTemplate.station || "Photo Booth";
 
+  try {
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: outputFiles })) {
       await navigator.share({
-        title: `${activeTemplate.stripTitle || activeTemplate.station || "Photo Booth"} Mugshots`,
-        text: `My booking photographs from ${activeTemplate.station || "Photo Booth"}.`,
+        title: `${label} Mugshots`,
+        text: `My booking photographs from ${label}.`,
         files: outputFiles
       });
-
       shareStatus.textContent = "Share sheet opened.";
 
     } else if (outputMode === "polaroids") {
-      shareStatus.textContent =
-        "Multi-photo sharing is unavailable. Downloading photographs individually.";
+      shareStatus.textContent = "Multi-photo sharing is unavailable. Downloading photographs individually.";
       downloadAll();
     } else {
-      shareStatus.textContent =
-        "Sharing is unavailable. Downloading your strip.";
+      shareStatus.textContent = "Sharing is unavailable. Downloading your strip.";
       downloadAll();
     }
 
   } catch (error) {
     if (error.name !== "AbortError") {
       console.error(error);
-      shareStatus.textContent =
-        "Sharing failed. Please use Download photographs.";
+      shareStatus.textContent = "Sharing failed. Please use Download photographs.";
     }
   }
 });
 
-// DOWNLOAD
 function downloadFile(file) {
   const url = URL.createObjectURL(file);
   const a = document.createElement("a");
@@ -1592,51 +1006,42 @@ function downloadAll() {
   });
 }
 
-document.getElementById("download-btn").addEventListener(
-  "click", downloadAll
-);
+$("download-btn").addEventListener("click", downloadAll);
 
-// RETAKE
-document.getElementById("retake-btn").addEventListener("click", () => {
+// ---------- RETAKE / NEXT GUEST ----------
+function clearOutputs() {
   outputUrls.forEach(url => URL.revokeObjectURL(url));
   outputUrls = [];
   outputFiles = [];
   capturedFrames = [];
   shareStatus.textContent = "";
+}
 
+function backToCamera(message) {
   resultScreen.style.display = "none";
   captureScreen.style.display = "block";
+  statusEl.textContent = message;
+  refreshCameraState();
+}
 
-  syncStartButtonState();
-  document.getElementById("status").textContent =
-    "Ready for another booking.";
+$("retake-btn").addEventListener("click", () => {
+  clearOutputs();
+  backToCamera("Ready for another booking.");
 });
 
-// NEXT GUEST
-document.getElementById("next-guest-btn").addEventListener("click", () => {
-  outputUrls.forEach(url => URL.revokeObjectURL(url));
-  outputUrls = [];
-  outputFiles = [];
-  capturedFrames = [];
-  shareStatus.textContent = "";
+$("next-guest-btn").addEventListener("click", () => {
+  clearOutputs();
 
   nameInput.value = "";
   crimeInput.value = "";
-
   toggle.checked = true;
   placard.classList.remove("hidden");
-
   updatePlacard();
 
-  resultScreen.style.display = "none";
-  captureScreen.style.display = "block";
-
-  syncStartButtonState();
-  document.getElementById("status").textContent =
-    "Next guest, please step forward.";
+  backToCamera("Next guest, please step forward.");
 });
 
-// INITIALISE
+// ---------- INITIALISE ----------
 checkSavedTemplate();
 initCamera();
 </script>
