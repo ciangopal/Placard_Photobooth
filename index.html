@@ -19,10 +19,10 @@ header p{margin:8px 0 0;color:var(--muted);font-family:Arial,sans-serif;font-siz
 
 .screen{width:100%;max-width:650px;margin:0 auto;padding:12px 18px 35px}
 .camera-wrap{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#292929;border:3px solid var(--gold);border-radius:5px}
-#video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);transition:filter .2s ease}
-#video.bw{filter:grayscale(100%) contrast(1.15)}
+#video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:brightness(1.04) contrast(1.05) saturate(1.06) sepia(0.06);transition:filter .2s ease}
+.camera-wrap.bw #video,.camera-wrap.bw #placard{filter:grayscale(100%) contrast(1.15)}
 
-#placard{position:absolute;bottom:6%;left:9%;width:82%;padding:12px 10px;background:#e8e4d8;color:#161616;border:3px solid #171717;box-shadow:0 3px 10px #0008;transform:rotate(-1deg)}
+#placard{position:absolute;bottom:6%;left:9%;width:82%;padding:12px 10px;background:#e8e4d8;color:#161616;border:3px solid #171717;box-shadow:0 3px 10px #0008;transform:rotate(-1deg);transition:filter .2s ease}
 #placard.hidden{display:none}
 #placard .station,#placard .suspect,#placard .crime{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #placard .station{font-family:Arial,sans-serif;font-weight:bold;font-size:clamp(10px,2.7vw,15px);letter-spacing:1px}
@@ -33,7 +33,7 @@ header p{margin:8px 0 0;color:var(--muted);font-family:Arial,sans-serif;font-siz
 #flash.active{animation:flash .35s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
 
-#countdown{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0005;color:#fff;font-family:Arial,sans-serif;font-size:100px;font-weight:bold;text-shadow:0 3px 15px #000}
+#countdown{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:#0005;color:#fff;font-family:Arial,sans-serif;font-size:100px;font-weight:bold;text-shadow:0 3px 15px #000}
 
 .controls{display:grid;gap:12px;margin-top:18px}
 .field{text-align:left}
@@ -59,8 +59,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #result-screen{display:none}
 #result-title{color:var(--gold);text-transform:uppercase;letter-spacing:2px}
 #result-preview{width:100%;max-height:65vh;object-fit:contain;background:#080808;border:1px solid #444}
-#individual-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#individual-preview img{display:block;width:100%;height:auto;background:#fff}
 .result-actions{display:grid;gap:10px;margin:18px 0 12px}
 
 /* HOST MODAL */
@@ -82,21 +80,22 @@ button:disabled{opacity:.4;cursor:not-allowed}
 /* LIVE PREVIEW PANEL */
 .preview-panel{position:sticky;top:0;padding:14px;background:#111114;border:1px solid #333;border-radius:6px}
 .preview-panel h3{margin:0 0 12px;color:var(--gold);font-family:Arial,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-align:center}
-.preview-pair{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;align-items:start}
+.preview-pair{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start}
 .mock-caption{margin-bottom:5px;color:var(--muted);font-family:Arial,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;text-align:center}
 
-.mock-polaroid{background:#f5f1e7;padding:6px 6px 10px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.6);color:#25231e;text-align:center}
-.mock-photo-area{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#323238 0%,#1d1d21 100%);display:flex;align-items:flex-end;justify-content:center;padding:8px 6px;overflow:hidden}
-.mock-silhouette{position:absolute;top:14%;width:44%;height:55%;border-radius:50% 50% 35% 35%;background:rgba(255,255,255,.08)}
-.mock-placard{position:relative;z-index:2;width:92%;padding:5px 4px;background:#e8e4d8;border:2px solid #171717;color:#161616;transform:rotate(-1deg)}
+.mock-grid-card{background:#f5f1e7;padding:6px 6px 8px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.6);color:#25231e;text-align:center}
+.mock-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.mock-cell{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#323238 0%,#1d1d21 100%);display:flex;align-items:flex-end;justify-content:center;padding:3px;overflow:hidden}
+.mock-silhouette{position:absolute;top:14%;width:44%;height:52%;border-radius:50% 50% 35% 35%;background:rgba(255,255,255,.08)}
+.mock-placard{position:relative;z-index:2;width:94%;padding:2px 2px;background:#e8e4d8;border:1px solid #171717;color:#161616;transform:rotate(-1deg)}
 .mock-placard .mp-station,.mock-placard .mp-name,.mock-placard .mp-crime,
-.mock-polaroid-footer div,.mock-strip-footer div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
-.mock-placard .mp-station{font-family:Arial,sans-serif;font-size:7px;font-weight:bold}
-.mock-placard .mp-name{font-family:Georgia,serif;font-size:10px;font-weight:bold;margin-top:2px}
-.mock-placard .mp-crime{font-family:Arial,sans-serif;font-size:7px;margin-top:1px}
-.mock-polaroid-footer{margin-top:6px;padding:0 2px}
-.mock-polaroid-footer .mpf-main{font-family:Georgia,serif;font-size:8px;font-weight:bold}
-.mock-polaroid-footer .mpf-sub{font-family:Georgia,serif;font-size:7px;font-style:italic;margin-top:2px}
+.mock-grid-footer div,.mock-strip-footer div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.mock-placard .mp-station{font-family:Arial,sans-serif;font-size:4.5px;font-weight:bold}
+.mock-placard .mp-name{font-family:Georgia,serif;font-size:6px;font-weight:bold;margin-top:1px}
+.mock-placard .mp-crime{font-family:Arial,sans-serif;font-size:4.5px}
+.mock-grid-footer{margin-top:5px;padding:0 2px}
+.mock-grid-footer .mpf-main{font-family:Georgia,serif;font-size:8px;font-weight:bold}
+.mock-grid-footer .mpf-sub{font-family:Georgia,serif;font-size:6.5px;font-style:italic;margin-top:1px}
 
 .mock-strip{background:#f1eadb;padding:5px 5px 8px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.6);color:#25231e;text-align:center}
 .mock-strip-frames{display:grid;gap:3px}
@@ -127,7 +126,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <!-- CAMERA SCREEN -->
 <main id="capture-screen" class="screen">
 
-  <div class="camera-wrap">
+  <div class="camera-wrap" id="camera-wrap">
     <video id="video" autoplay playsinline muted></video>
 
     <div id="placard">
@@ -155,7 +154,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <label for="placard-toggle">Display placard in photographs</label>
       <input id="placard-toggle" type="checkbox" checked>
     </div>
-    <p class="hint">Placard on: four polaroid-style photos. Placard off: one photo strip.</p>
+    <p class="hint">Placard on: 2×2 mugshot grid. Placard off: 4-photo strip.</p>
 
     <div class="toggle-row">
       <label for="bw-toggle">Black &amp; white film look</label>
@@ -180,20 +179,16 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
   <h2 id="result-title">Your booking photographs</h2>
 
-  <div id="strip-preview">
-    <img id="result-preview" alt="Your photo strip">
+  <div>
+    <img id="result-preview" alt="Your booking sheet">
   </div>
 
-  <div id="individual-preview"></div>
-
   <div class="result-actions">
-    <button id="share-btn" class="primary">Share photographs</button>
-    <button id="download-btn" class="secondary">Download photographs</button>
+    <button id="share-btn" class="primary">Share via AirDrop</button>
     <button id="retake-btn" class="secondary">Retake photographs</button>
     <button id="next-guest-btn" class="danger">Next guest</button>
   </div>
 
-  <p class="hint">On iPhone, if downloads are blocked, use Share, or press and hold a photo to save it.</p>
   <p id="share-status" class="hint"></p>
 
 </section>
@@ -220,22 +215,22 @@ button:disabled{opacity:.4;cursor:not-allowed}
     <!-- STEP B: TEMPLATE EDITOR WITH LIVE PREVIEWS -->
     <div id="editor-view" style="display:none;">
       <h2>Event Template Setup</h2>
-      <p class="sub">Edit party-specific text to see live previews of the final Polaroid and Photo Strip outputs.</p>
+      <p class="sub">Edit party-specific text to see live previews of the final 2×2 Grid and Photo Strip outputs.</p>
 
       <div class="editor-layout">
 
         <!-- LEFT: INPUT FIELDS -->
         <div class="modal-grid">
-          <div class="section-label">1. Placard &amp; Polaroid Outputs</div>
+          <div class="section-label">1. Placard &amp; 2×2 Grid Outputs</div>
 
           <div class="field">
-            <label for="cfg-station">Top Placard &amp; Polaroid Header <span class="where-tag">(Placard top &amp; Polaroid caption)</span></label>
-            <input id="cfg-station" type="text" placeholder="Top Placard & Polaroid Header" maxlength="38">
+            <label for="cfg-station">Top Placard &amp; Grid Header <span class="where-tag">(Placard top &amp; bottom grid caption)</span></label>
+            <input id="cfg-station" type="text" placeholder="Top Placard & Grid Header" maxlength="38">
           </div>
 
           <div class="field">
-            <label for="cfg-polaroid-sub">Polaroid Bottom Stamp <span class="where-tag">(Italic line under Polaroid)</span></label>
-            <input id="cfg-polaroid-sub" type="text" placeholder="Polaroid Bottom Stamp" maxlength="36">
+            <label for="cfg-polaroid-sub">Grid Bottom Stamp <span class="where-tag">(Italic line below grid header)</span></label>
+            <input id="cfg-polaroid-sub" type="text" placeholder="Grid Bottom Stamp" maxlength="36">
           </div>
 
           <div class="field">
@@ -267,19 +262,45 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
           <div class="preview-pair">
             <div>
-              <div class="mock-caption">With Placard (Polaroid)</div>
-              <div class="mock-polaroid">
-                <div class="mock-photo-area">
-                  <div class="mock-silhouette"></div>
-                  <div class="mock-placard">
-                    <div class="mp-station" id="prev-mp-station">TOP PLACARD TEXT</div>
-                    <div class="mp-name" id="prev-mp-name">DEFAULT PLACARD LINE 1</div>
-                    <div class="mp-crime" id="prev-mp-crime">DEFAULT PLACARD LINE 2</div>
+              <div class="mock-caption">With Placard (2×2 Grid)</div>
+              <div class="mock-grid-card">
+                <div class="mock-2x2">
+                  <div class="mock-cell">
+                    <div class="mock-silhouette"></div>
+                    <div class="mock-placard">
+                      <div class="mp-station" id="prev-mp-station-1">TOP PLACARD TEXT</div>
+                      <div class="mp-name" id="prev-mp-name-1">DEFAULT PLACARD LINE 1</div>
+                      <div class="mp-crime" id="prev-mp-crime-1">DEFAULT PLACARD LINE 2</div>
+                    </div>
+                  </div>
+                  <div class="mock-cell">
+                    <div class="mock-silhouette"></div>
+                    <div class="mock-placard">
+                      <div class="mp-station" id="prev-mp-station-2">TOP PLACARD TEXT</div>
+                      <div class="mp-name" id="prev-mp-name-2">DEFAULT PLACARD LINE 1</div>
+                      <div class="mp-crime" id="prev-mp-crime-2">DEFAULT PLACARD LINE 2</div>
+                    </div>
+                  </div>
+                  <div class="mock-cell">
+                    <div class="mock-silhouette"></div>
+                    <div class="mock-placard">
+                      <div class="mp-station" id="prev-mp-station-3">TOP PLACARD TEXT</div>
+                      <div class="mp-name" id="prev-mp-name-3">DEFAULT PLACARD LINE 1</div>
+                      <div class="mp-crime" id="prev-mp-crime-3">DEFAULT PLACARD LINE 2</div>
+                    </div>
+                  </div>
+                  <div class="mock-cell">
+                    <div class="mock-silhouette"></div>
+                    <div class="mock-placard">
+                      <div class="mp-station" id="prev-mp-station-4">TOP PLACARD TEXT</div>
+                      <div class="mp-name" id="prev-mp-name-4">DEFAULT PLACARD LINE 1</div>
+                      <div class="mp-crime" id="prev-mp-crime-4">DEFAULT PLACARD LINE 2</div>
+                    </div>
                   </div>
                 </div>
-                <div class="mock-polaroid-footer">
-                  <div class="mpf-main" id="prev-mpf-main">TOP PLACARD &amp; POLAROID HEADER</div>
-                  <div class="mpf-sub" id="prev-mpf-sub">POLAROID BOTTOM STAMP</div>
+                <div class="mock-grid-footer">
+                  <div class="mpf-main" id="prev-mpf-main">TOP PLACARD &amp; GRID HEADER</div>
+                  <div class="mpf-sub" id="prev-mpf-sub">GRID BOTTOM STAMP</div>
                 </div>
               </div>
             </div>
@@ -302,8 +323,8 @@ button:disabled{opacity:.4;cursor:not-allowed}
           </div>
 
           <p class="hint" style="margin:12px 0 0;font-size:11px;">
-            Left: Individual Polaroid output when placard is enabled.<br>
-            Right: 4-photo strip output when placard is hidden.
+            Left: Single 2×2 mugshot grid with one bottom header &amp; stamp.<br>
+            Right: Single 4-photo strip when placard is hidden.
           </p>
         </div>
 
@@ -336,11 +357,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <script>
 // NOTE: this passcode is visible in the page source. Fine for a party, not real security.
 const HOST_PASSCODE = "271205";
-const STORAGE_KEY = "mugshot_booth_event_template_v3";
+const STORAGE_KEY = "mugshot_booth_event_template_v4";
 
 const DEFAULT_TEMPLATE = {
   station: "Top Placard Text",
-  polaroidSub: "Polaroid Bottom Stamp",
+  polaroidSub: "Grid Bottom Stamp",
   defaultName: "Default Placard Line 1",
   defaultCrime: "Default Placard Line 2",
   stripTitle: "Photobooth Strip Title",
@@ -352,6 +373,7 @@ let isInitialSetup = false;
 
 const $ = id => document.getElementById(id);
 
+const cameraWrap = $("camera-wrap");
 const video = $("video");
 const startBtn = $("start-btn");
 const retryBtn = $("retry-camera");
@@ -375,8 +397,6 @@ const placardName = $("placard-name");
 const placardCrime = $("placard-crime");
 
 const resultPreview = $("result-preview");
-const individualPreview = $("individual-preview");
-const stripPreview = $("strip-preview");
 
 // Modal elements
 const hostModal = $("host-modal");
@@ -405,9 +425,8 @@ const cfgFields = {
 let cameraStream = null;
 let cameraAttempt = 0;
 let capturedFrames = [];
-let outputFiles = [];
-let outputUrls = [];
-let outputMode = "strip";
+let outputFile = null;
+let outputUrl = null;
 let busy = false;
 let wakeLock = null;
 
@@ -421,9 +440,11 @@ function applyTemplate(tpl) {
 function updateLiveSetupPreviews() {
   const v = key => cfgFields[key].value.trim() || DEFAULT_TEMPLATE[key];
 
-  $("prev-mp-station").textContent = v("station");
-  $("prev-mp-name").textContent = v("defaultName");
-  $("prev-mp-crime").textContent = v("defaultCrime");
+  for (let i = 1; i <= 4; i++) {
+    $(`prev-mp-station-${i}`).textContent = v("station");
+    $(`prev-mp-name-${i}`).textContent = v("defaultName");
+    $(`prev-mp-crime-${i}`).textContent = v("defaultCrime");
+  }
   $("prev-mpf-main").textContent = v("station");
   $("prev-mpf-sub").textContent = v("polaroidSub");
   $("prev-msf-title").textContent = v("stripTitle");
@@ -554,10 +575,9 @@ confirmResetBtn.addEventListener("click", () => {
   nameInput.value = "";
   crimeInput.value = "";
   bwToggle.checked = false;
-  video.classList.remove("bw");
+  cameraWrap.classList.remove("bw");
   applyTemplate(DEFAULT_TEMPLATE);
 
-  // Host just authenticated: go straight to the editor in initial-setup mode
   openHostModal(true);
   showEditor();
 });
@@ -583,7 +603,7 @@ toggle.addEventListener("change", () => {
 });
 
 bwToggle.addEventListener("change", () => {
-  video.classList.toggle("bw", bwToggle.checked);
+  cameraWrap.classList.toggle("bw", bwToggle.checked);
 });
 
 // ---------- WAKE LOCK ----------
@@ -710,6 +730,29 @@ function drawCover(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
   ctx.drawImage(source, cropX, cropY, cropW, cropH, dx, dy, dw, dh);
 }
 
+function applyFlatteringColor(ctx, width, height) {
+  const imgData = ctx.getImageData(0, 0, width, height);
+  const d = imgData.data;
+  const contrast = 1.05;
+  const intercept = 128 * (1 - contrast);
+
+  for (let i = 0; i < d.length; i += 4) {
+    let r = d[i] * 1.04 + 4;
+    let g = d[i + 1] * 1.01 + 2;
+    let b = d[i + 2] * 0.96;
+
+    r = r * contrast + intercept + 4;
+    g = g * contrast + intercept + 4;
+    b = b * contrast + intercept + 4;
+
+    d[i]     = Math.min(255, Math.max(0, r));
+    d[i + 1] = Math.min(255, Math.max(0, g));
+    d[i + 2] = Math.min(255, Math.max(0, b));
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+}
+
 function applyGrayscaleContrast(ctx, width, height) {
   const imgData = ctx.getImageData(0, 0, width, height);
   const d = imgData.data;
@@ -787,6 +830,7 @@ function captureFrame(withPlacard, isBW) {
   drawCover(ctx, video, 0, 0, video.videoWidth, video.videoHeight, 0, 0, canvas.width, canvas.height);
   ctx.restore();
 
+  if (!isBW) applyFlatteringColor(ctx, canvas.width, canvas.height);
   if (withPlacard) drawPhotoPlacard(ctx, canvas.width, canvas.height);
   if (isBW) applyGrayscaleContrast(ctx, canvas.width, canvas.height);
 
@@ -794,34 +838,57 @@ function captureFrame(withPlacard, isBW) {
 }
 
 // ---------- OUTPUTS ----------
-async function buildPolaroid(frame) {
-  const canvas = createCanvas(1200, 1650);
+// 2x2 grid of 4 frames (each 1000x1250, 4:5 ratio) with a single centered header & stamp below
+async function buildPlacardGrid(frames) {
+  const cellW = 1000;
+  const cellH = 1250;
+  const gap = 28;
+  const margin = 48;
+  const footerHeight = 250;
+
+  const width = cellW * 2 + gap + margin * 2;
+  const height = cellH * 2 + gap + margin * 2 + footerHeight;
+
+  const canvas = createCanvas(width, height);
   const ctx = canvas.getContext("2d");
 
   ctx.fillStyle = "#f5f1e7";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.drawImage(frame, 35, 35, 1130, 1413);
+  frames.slice(0, 4).forEach((frame, index) => {
+    const col = index % 2;
+    const row = Math.floor(index / 2);
+    const x = margin + col * (cellW + gap);
+    const y = margin + row * (cellH + gap);
+    ctx.drawImage(frame, x, y, cellW, cellH);
+  });
+
+  const footerTop = margin + cellH * 2 + gap;
+  const centerX = canvas.width / 2;
+  const maxTextW = width - margin * 2;
 
   ctx.fillStyle = "#25231e";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
 
+  // Proportionally scaled to the 2096px inner width
   drawFitText(
     ctx,
     (activeTemplate.station || DEFAULT_TEMPLATE.station).toUpperCase(),
-    600, 1510, 1100, 39, "Georgia", "bold"
+    centerX, footerTop + 98, maxTextW, 68, "Georgia", "bold"
   );
 
+  ctx.fillStyle = "#5c574e";
   drawFitText(
     ctx,
     (activeTemplate.polaroidSub || DEFAULT_TEMPLATE.polaroidSub).toUpperCase(),
-    600, 1575, 1100, 32, "Georgia", "italic"
+    centerX, footerTop + 178, maxTextW, 54, "Georgia", "italic"
   );
 
   return canvasToBlob(canvas);
 }
 
+// Four-photo strip with custom title and date footer
 async function buildPhotoStrip(frames) {
   const photoWidth = 800;
   const photoHeight = 1000;
@@ -870,48 +937,28 @@ function safeName(text, fallback) {
 }
 
 async function createOutputs() {
-  outputFiles = [];
-  outputUrls.forEach(url => URL.revokeObjectURL(url));
-  outputUrls = [];
+  if (outputUrl) {
+    URL.revokeObjectURL(outputUrl);
+    outputUrl = null;
+  }
+  outputFile = null;
 
-  individualPreview.innerHTML = "";
+  const withPlacard = toggle.checked;
 
-  if (outputMode === "polaroids") {
+  if (withPlacard) {
     const prefix = safeName(activeTemplate.station, "Photo-Booth");
-
-    $("result-title").textContent = "Your booking photographs";
-    stripPreview.style.display = "none";
-    individualPreview.style.display = "grid";
-
-    for (let i = 0; i < capturedFrames.length; i++) {
-      const blob = await buildPolaroid(capturedFrames[i]);
-
-      outputFiles.push(new File([blob], `${prefix}-Mugshot-${i + 1}.jpg`, { type: "image/jpeg" }));
-
-      const url = URL.createObjectURL(blob);
-      outputUrls.push(url);
-
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = `Booking photograph ${i + 1}`;
-      individualPreview.appendChild(img);
-    }
-
+    $("result-title").textContent = "Your 2×2 booking grid";
+    const blob = await buildPlacardGrid(capturedFrames);
+    outputFile = new File([blob], `${prefix}-2x2-Grid.jpg`, { type: "image/jpeg" });
   } else {
     const prefix = safeName(activeTemplate.stripTitle || activeTemplate.station, "Photo-Booth");
-
     $("result-title").textContent = "Your photobooth strip";
-    individualPreview.style.display = "none";
-    stripPreview.style.display = "block";
-
     const blob = await buildPhotoStrip(capturedFrames);
-
-    outputFiles.push(new File([blob], `${prefix}-Photo-Strip.jpg`, { type: "image/jpeg" }));
-
-    const url = URL.createObjectURL(blob);
-    outputUrls.push(url);
-    resultPreview.src = url;
+    outputFile = new File([blob], `${prefix}-Photo-Strip.jpg`, { type: "image/jpeg" });
   }
+
+  outputUrl = URL.createObjectURL(outputFile);
+  resultPreview.src = outputUrl;
 }
 
 // ---------- COUNTDOWN / FLASH ----------
@@ -961,7 +1008,6 @@ async function startCapture() {
 
   const withPlacard = toggle.checked;
   const isBW = bwToggle.checked;
-  outputMode = withPlacard ? "polaroids" : "strip";
 
   statusEl.textContent = "Your booking photographs are being taken...";
 
@@ -994,64 +1040,40 @@ async function startCapture() {
 
 startBtn.addEventListener("click", startCapture);
 
-// ---------- SHARE / DOWNLOAD ----------
+// ---------- AIRDROP SHARE ----------
 $("share-btn").addEventListener("click", async () => {
-  if (!outputFiles.length) return;
+  if (!outputFile) return;
 
+  const files = [outputFile];
   const label = activeTemplate.station || "Photo Booth";
 
   try {
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: outputFiles })) {
+    if (navigator.share && (!navigator.canShare || navigator.canShare({ files }))) {
       await navigator.share({
         title: `${label} Mugshots`,
         text: `My booking photographs from ${label}.`,
-        files: outputFiles
+        files
       });
-      shareStatus.textContent = "Share sheet opened.";
-
-    } else if (outputMode === "polaroids") {
-      shareStatus.textContent = "Multi-photo sharing is unavailable. Downloading photographs individually.";
-      downloadAll();
+      shareStatus.textContent = "AirDrop / share sheet opened.";
     } else {
-      shareStatus.textContent = "Sharing is unavailable. Downloading your strip.";
-      downloadAll();
+      shareStatus.textContent = "AirDrop sharing is unavailable in this browser context.";
     }
-
   } catch (error) {
     if (error.name !== "AbortError") {
       console.error(error);
-      shareStatus.textContent = "Sharing failed. Please use Download photographs.";
+      shareStatus.textContent = "Could not open AirDrop / share sheet.";
     }
   }
 });
 
-function downloadFile(file) {
-  const url = URL.createObjectURL(file);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = file.name;
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
-
-function downloadAll() {
-  outputFiles.forEach((file, index) => {
-    setTimeout(() => downloadFile(file), index * 500);
-  });
-}
-
-$("download-btn").addEventListener("click", downloadAll);
-
 // ---------- RETAKE / NEXT GUEST ----------
 function clearOutputs() {
-  outputUrls.forEach(url => URL.revokeObjectURL(url));
-  outputUrls = [];
-  outputFiles = [];
+  if (outputUrl) {
+    URL.revokeObjectURL(outputUrl);
+    outputUrl = null;
+  }
+  outputFile = null;
+  resultPreview.removeAttribute("src");
   capturedFrames = [];
   shareStatus.textContent = "";
 }
@@ -1075,7 +1097,7 @@ $("next-guest-btn").addEventListener("click", () => {
   crimeInput.value = "";
   toggle.checked = true;
   bwToggle.checked = false;
-  video.classList.remove("bw");
+  cameraWrap.classList.remove("bw");
   placard.classList.remove("hidden");
   updatePlacard();
 
