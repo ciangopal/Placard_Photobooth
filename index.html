@@ -19,7 +19,8 @@ header p{margin:8px 0 0;color:var(--muted);font-family:Arial,sans-serif;font-siz
 
 .screen{width:100%;max-width:650px;margin:0 auto;padding:12px 18px 35px}
 .camera-wrap{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#292929;border:3px solid var(--gold);border-radius:5px}
-#video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);transition:filter .2s ease}
+#video.bw{filter:grayscale(100%) contrast(1.15)}
 
 #placard{position:absolute;bottom:6%;left:9%;width:82%;padding:12px 10px;background:#e8e4d8;color:#161616;border:3px solid #171717;box-shadow:0 3px 10px #0008;transform:rotate(-1deg)}
 #placard.hidden{display:none}
@@ -155,6 +156,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <input id="placard-toggle" type="checkbox" checked>
     </div>
     <p class="hint">Placard on: four polaroid-style photos. Placard off: one photo strip.</p>
+
+    <div class="toggle-row">
+      <label for="bw-toggle">Black &amp; white film look</label>
+      <input id="bw-toggle" type="checkbox">
+    </div>
 
     <button id="start-btn" class="primary" disabled>Take my mugshot</button>
     <button id="retry-camera" class="secondary" style="display:none">Retry camera</button>
@@ -360,6 +366,7 @@ const captureScreen = $("capture-screen");
 const resultScreen = $("result-screen");
 
 const toggle = $("placard-toggle");
+const bwToggle = $("bw-toggle");
 const nameInput = $("suspect-name");
 const crimeInput = $("suspect-crime");
 
@@ -396,6 +403,7 @@ const cfgFields = {
 };
 
 let cameraStream = null;
+let cameraAttempt = 0;
 let capturedFrames = [];
 let outputFiles = [];
 let outputUrls = [];
@@ -545,6 +553,8 @@ confirmResetBtn.addEventListener("click", () => {
   try { localStorage.removeItem(STORAGE_KEY); } catch (err) { console.error(err); }
   nameInput.value = "";
   crimeInput.value = "";
+  bwToggle.checked = false;
+  video.classList.remove("bw");
   applyTemplate(DEFAULT_TEMPLATE);
 
   // Host just authenticated: go straight to the editor in initial-setup mode
@@ -556,7 +566,7 @@ resetPinInput.addEventListener("keydown", e => {
   if (e.key === "Enter") confirmResetBtn.click();
 });
 
-// ---------- LIVE PLACARD ----------
+// ---------- LIVE PLACARD & B&W PREVIEW ----------
 function updatePlacard() {
   placardName.textContent =
     nameInput.value.trim() || activeTemplate.defaultName || DEFAULT_TEMPLATE.defaultName;
@@ -570,6 +580,10 @@ crimeInput.addEventListener("input", updatePlacard);
 
 toggle.addEventListener("change", () => {
   placard.classList.toggle("hidden", !toggle.checked);
+});
+
+bwToggle.addEventListener("change", () => {
+  video.classList.toggle("bw", bwToggle.checked);
 });
 
 // ---------- WAKE LOCK ----------
@@ -609,6 +623,7 @@ function refreshCameraState() {
 }
 
 async function initCamera() {
+  const attempt = ++cameraAttempt;
   startBtn.disabled = true;
   retryBtn.style.display = "none";
   statusEl.textContent = "Requesting camera access...";
@@ -623,7 +638,7 @@ async function initCamera() {
       throw new Error("Camera access requires HTTPS or localhost.");
     }
 
-    cameraStream = await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
       video: {
         facingMode: "user",
@@ -632,6 +647,12 @@ async function initCamera() {
       }
     });
 
+    if (attempt !== cameraAttempt) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+
+    cameraStream = stream;
     video.srcObject = cameraStream;
 
     await new Promise((resolve, reject) => {
@@ -643,6 +664,8 @@ async function initCamera() {
       video.onerror = reject;
     });
 
+    if (attempt !== cameraAttempt) return;
+
     await video.play();
 
     statusEl.textContent = "Camera ready. You're under arrest.";
@@ -652,6 +675,7 @@ async function initCamera() {
     cameraStream.getVideoTracks()[0].addEventListener("ended", refreshCameraState);
 
   } catch (error) {
+    if (attempt !== cameraAttempt) return;
     console.error(error);
     statusEl.textContent = "Camera unavailable: " + error.message;
     retryBtn.style.display = "block";
@@ -684,6 +708,21 @@ function drawCover(ctx, source, sx, sy, sw, sh, dx, dy, dw, dh) {
   }
 
   ctx.drawImage(source, cropX, cropY, cropW, cropH, dx, dy, dw, dh);
+}
+
+function applyGrayscaleContrast(ctx, width, height) {
+  const imgData = ctx.getImageData(0, 0, width, height);
+  const d = imgData.data;
+  const contrast = 1.15;
+  const intercept = 128 * (1 - contrast);
+
+  for (let i = 0; i < d.length; i += 4) {
+    let lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    lum = Math.min(255, Math.max(0, lum * contrast + intercept));
+    d[i] = d[i + 1] = d[i + 2] = lum;
+  }
+
+  ctx.putImageData(imgData, 0, 0);
 }
 
 function canvasToBlob(canvas) {
@@ -737,8 +776,8 @@ function drawPhotoPlacard(ctx, width, height) {
   ctx.restore();
 }
 
-// Capture one frame. Placard state is passed in so it can't change mid-sequence.
-function captureFrame(withPlacard) {
+// Capture one frame. Placard and B&W states are locked in at capture start.
+function captureFrame(withPlacard, isBW) {
   const canvas = createCanvas(1200, 1500);
   const ctx = canvas.getContext("2d");
 
@@ -749,12 +788,12 @@ function captureFrame(withPlacard) {
   ctx.restore();
 
   if (withPlacard) drawPhotoPlacard(ctx, canvas.width, canvas.height);
+  if (isBW) applyGrayscaleContrast(ctx, canvas.width, canvas.height);
 
   return canvas;
 }
 
 // ---------- OUTPUTS ----------
-// Frame is 4:5 (1200x1500), drawn at 1130x1413 so faces keep their proportions.
 async function buildPolaroid(frame) {
   const canvas = createCanvas(1200, 1650);
   const ctx = canvas.getContext("2d");
@@ -783,7 +822,6 @@ async function buildPolaroid(frame) {
   return canvasToBlob(canvas);
 }
 
-// Four-photo strip with custom title and date footer
 async function buildPhotoStrip(frames) {
   const photoWidth = 800;
   const photoHeight = 1000;
@@ -902,7 +940,7 @@ function triggerFlash() {
 }
 
 // ---------- CAPTURE SEQUENCE ----------
-const lockables = [nameInput, crimeInput, toggle, hostBtn];
+const lockables = [nameInput, crimeInput, toggle, bwToggle, hostBtn];
 const setLocked = state => lockables.forEach(el => { el.disabled = state; });
 
 async function startCapture() {
@@ -922,6 +960,7 @@ async function startCapture() {
   updatePlacard();
 
   const withPlacard = toggle.checked;
+  const isBW = bwToggle.checked;
   outputMode = withPlacard ? "polaroids" : "strip";
 
   statusEl.textContent = "Your booking photographs are being taken...";
@@ -930,7 +969,7 @@ async function startCapture() {
     for (let i = 0; i < 4; i++) {
       await runCountdown(3);
       triggerFlash();
-      capturedFrames.push(captureFrame(withPlacard));
+      capturedFrames.push(captureFrame(withPlacard, isBW));
       await wait(850);
     }
 
@@ -1035,6 +1074,8 @@ $("next-guest-btn").addEventListener("click", () => {
   nameInput.value = "";
   crimeInput.value = "";
   toggle.checked = true;
+  bwToggle.checked = false;
+  video.classList.remove("bw");
   placard.classList.remove("hidden");
   updatePlacard();
 
