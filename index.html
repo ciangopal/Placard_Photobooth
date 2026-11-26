@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#111113">
-<title>Event Mugshot Booth</title>
+<title>Photo Booth</title>
 
 <style>
 :root {
@@ -323,15 +323,6 @@ button:disabled {
   margin-top: 18px;
 }
 
-footer {
-  padding: 20px;
-  color: #666;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
 /* HOST MODAL OVERLAY */
 .modal-backdrop {
   position: fixed;
@@ -646,8 +637,8 @@ footer {
 <div id="flash"></div>
 
 <header>
-  <h1 id="header-title">Event Title</h1>
-  <p id="header-subtitle">Event Subtitle</p>
+  <h1>Photo Booth</h1>
+  <p>Booking &amp; Portrait Station</p>
   <button id="host-settings-btn" type="button">⚙ Host</button>
 </header>
 
@@ -659,8 +650,8 @@ footer {
 
     <div id="placard">
       <div class="station" id="placard-station">Top Placard Text</div>
-      <div class="suspect" id="placard-name">SUSPECT NAME</div>
-      <div class="crime" id="placard-crime">OFFENCE UNKNOWN</div>
+      <div class="suspect" id="placard-name">Default Placard Line 1</div>
+      <div class="crime" id="placard-crime">Default Placard Line 2</div>
     </div>
 
     <div id="countdown">3</div>
@@ -738,10 +729,6 @@ footer {
 
 </section>
 
-<footer id="footer-text">
-  Page Footer Text
-</footer>
-
 <!-- HOST LOCK & SETUP MODAL -->
 <div id="host-modal" class="modal-backdrop">
   <div class="modal-card">
@@ -764,61 +751,44 @@ footer {
     <!-- STEP B: TEMPLATE EDITOR WITH LIVE OUTPUT PREVIEWS -->
     <div id="editor-view" style="display:none;">
       <h2>Event Template Setup</h2>
-      <p class="sub">Edit each field to see live previews of the final Polaroid and Photo Strip outputs.</p>
+      <p class="sub">Edit party-specific text to see live previews of the final Polaroid and Photo Strip outputs.</p>
 
       <div class="editor-layout">
 
         <!-- LEFT COLUMN: LABELED INPUT FIELDS -->
         <div class="modal-grid">
-          <div class="section-label">1. Screen Header & Footer</div>
+          <div class="section-label">1. Placard &amp; Polaroid Outputs</div>
 
           <div class="field">
-            <label for="cfg-title">Main Page Heading <span class="where-tag">(Top of screen)</span></label>
-            <input id="cfg-title" type="text" placeholder="Main Page Heading (e.g. Toll Cottage)" maxlength="32">
-          </div>
-
-          <div class="field">
-            <label for="cfg-subtitle">Page Subtitle <span class="where-tag">(Below main heading)</span></label>
-            <input id="cfg-subtitle" type="text" placeholder="Page Subtitle (e.g. Constabulary · Booking Dept)" maxlength="48">
-          </div>
-
-          <div class="field">
-            <label for="cfg-footer">Page Footer Text <span class="where-tag">(Bottom of screen)</span></label>
-            <input id="cfg-footer" type="text" placeholder="Page Footer Text" maxlength="48">
-          </div>
-
-          <div class="section-label">2. Placard & Polaroid Outputs</div>
-
-          <div class="field">
-            <label for="cfg-station">Top Placard & Polaroid Header <span class="where-tag">(Placard top & Polaroid caption)</span></label>
+            <label for="cfg-station">Top Placard &amp; Polaroid Header <span class="where-tag">(Placard top &amp; Polaroid caption)</span></label>
             <input id="cfg-station" type="text" placeholder="Top Placard & Polaroid Header" maxlength="38">
           </div>
 
           <div class="field">
             <label for="cfg-polaroid-sub">Polaroid Bottom Stamp <span class="where-tag">(Italic line under Polaroid)</span></label>
-            <input id="cfg-polaroid-sub" type="text" placeholder="Polaroid Bottom Stamp (e.g. Booked & Bothered)" maxlength="36">
+            <input id="cfg-polaroid-sub" type="text" placeholder="Polaroid Bottom Stamp" maxlength="36">
           </div>
 
           <div class="field">
             <label for="cfg-default-name">Default Placard Line 1 <span class="where-tag">(Shown when name is blank)</span></label>
-            <input id="cfg-default-name" type="text" placeholder="Default Placard Line 1 (e.g. SUSPECT NAME)" maxlength="30">
+            <input id="cfg-default-name" type="text" placeholder="Default Placard Line 1" maxlength="30">
           </div>
 
           <div class="field">
             <label for="cfg-default-crime">Default Placard Line 2 <span class="where-tag">(Shown when charge is blank)</span></label>
-            <input id="cfg-default-crime" type="text" placeholder="Default Placard Line 2 (e.g. OFFENCE UNKNOWN)" maxlength="45">
+            <input id="cfg-default-crime" type="text" placeholder="Default Placard Line 2" maxlength="45">
           </div>
 
-          <div class="section-label">3. 4-Photo Strip Footer (When Placard Hidden)</div>
+          <div class="section-label">2. 4-Photo Strip Footer (When Placard Hidden)</div>
 
           <div class="field">
             <label for="cfg-strip-title">Photobooth Strip Title <span class="where-tag">(Bottom of 4-photo strip)</span></label>
-            <input id="cfg-strip-title" type="text" placeholder="Photobooth Strip Title (e.g. Toll Cottage)" maxlength="36">
+            <input id="cfg-strip-title" type="text" placeholder="Photobooth Strip Title" maxlength="36">
           </div>
 
           <div class="field">
             <label for="cfg-strip-date">Photobooth Strip Date / Subtext <span class="where-tag">(Below strip title)</span></label>
-            <input id="cfg-strip-date" type="text" placeholder="Photobooth Strip Date / Subtext (e.g. 1 Jan 2027)" maxlength="42">
+            <input id="cfg-strip-date" type="text" placeholder="Photobooth Strip Date / Subtext" maxlength="42">
           </div>
         </div>
 
@@ -840,7 +810,7 @@ footer {
                   </div>
                 </div>
                 <div class="mock-polaroid-footer">
-                  <div class="mpf-main" id="prev-mpf-main">TOP PLACARD & POLAROID HEADER</div>
+                  <div class="mpf-main" id="prev-mpf-main">TOP PLACARD &amp; POLAROID HEADER</div>
                   <div class="mpf-sub" id="prev-mpf-sub">POLAROID BOTTOM STAMP</div>
                 </div>
               </div>
@@ -858,7 +828,7 @@ footer {
                 </div>
                 <div class="mock-strip-footer">
                   <div class="msf-title" id="prev-msf-title">PHOTOBOOTH STRIP TITLE</div>
-                  <div class="msf-date" id="prev-msf-date">STRIP DATE / SUBTEXT</div>
+                  <div class="msf-date" id="prev-msf-date">PHOTOBOOTH STRIP DATE / SUBTEXT</div>
                 </div>
               </div>
             </div>
@@ -873,7 +843,7 @@ footer {
       </div>
 
       <div class="modal-grid" style="margin-top: 18px;">
-        <button id="save-template-btn" class="primary" type="button">Save & Launch Booth</button>
+        <button id="save-template-btn" class="primary" type="button">Save &amp; Launch Booth</button>
         <button id="close-editor-btn" class="secondary" type="button">Close Without Saving</button>
       </div>
 
@@ -903,18 +873,15 @@ footer {
 
 <script>
 const HOST_PASSCODE = "271205";
-const STORAGE_KEY = "mugshot_booth_event_template_v2";
+const STORAGE_KEY = "mugshot_booth_event_template_v3";
 
 const DEFAULT_TEMPLATE = {
-  title: "Main Page Heading",
-  subtitle: "Page Subtitle",
   station: "Top Placard Text",
   polaroidSub: "Polaroid Bottom Stamp",
   defaultName: "Default Placard Line 1",
   defaultCrime: "Default Placard Line 2",
   stripTitle: "Photobooth Strip Title",
-  stripDate: "Photobooth Strip Date / Subtext",
-  footer: "Page Footer Text"
+  stripDate: "Photobooth Strip Date / Subtext"
 };
 
 let activeTemplate = { ...DEFAULT_TEMPLATE };
@@ -959,15 +926,12 @@ const confirmResetBtn = document.getElementById("confirm-reset-btn");
 
 // Editor Inputs
 const cfgFields = {
-  title: document.getElementById("cfg-title"),
-  subtitle: document.getElementById("cfg-subtitle"),
   station: document.getElementById("cfg-station"),
   polaroidSub: document.getElementById("cfg-polaroid-sub"),
   defaultName: document.getElementById("cfg-default-name"),
   defaultCrime: document.getElementById("cfg-default-crime"),
   stripTitle: document.getElementById("cfg-strip-title"),
-  stripDate: document.getElementById("cfg-strip-date"),
-  footer: document.getElementById("cfg-footer")
+  stripDate: document.getElementById("cfg-strip-date")
 };
 
 let cameraStream = null;
@@ -984,12 +948,7 @@ function syncStartButtonState() {
 
 function applyTemplate(tpl) {
   activeTemplate = { ...DEFAULT_TEMPLATE, ...tpl };
-  const safeTitle = activeTemplate.title || DEFAULT_TEMPLATE.title;
-  document.title = `${safeTitle} — Photo Booth`;
-  document.getElementById("header-title").textContent = safeTitle;
-  document.getElementById("header-subtitle").textContent = activeTemplate.subtitle || DEFAULT_TEMPLATE.subtitle;
   placardStation.textContent = activeTemplate.station || DEFAULT_TEMPLATE.station;
-  document.getElementById("footer-text").textContent = activeTemplate.footer || DEFAULT_TEMPLATE.footer;
   updatePlacard();
 }
 
@@ -1016,15 +975,12 @@ Object.values(cfgFields).forEach(input => {
 });
 
 function populateEditorFields(tpl) {
-  cfgFields.title.value = tpl.title || "";
-  cfgFields.subtitle.value = tpl.subtitle || "";
   cfgFields.station.value = tpl.station || "";
   cfgFields.polaroidSub.value = tpl.polaroidSub || "";
   cfgFields.defaultName.value = tpl.defaultName || "";
   cfgFields.defaultCrime.value = tpl.defaultCrime || "";
   cfgFields.stripTitle.value = tpl.stripTitle || "";
   cfgFields.stripDate.value = tpl.stripDate || "";
-  cfgFields.footer.value = tpl.footer || "";
   updateLiveSetupPreviews();
 }
 
@@ -1104,15 +1060,12 @@ closeEditorBtn.addEventListener("click", () => {
 
 document.getElementById("save-template-btn").addEventListener("click", () => {
   const newTemplate = {
-    title: cfgFields.title.value.trim() || DEFAULT_TEMPLATE.title,
-    subtitle: cfgFields.subtitle.value.trim() || DEFAULT_TEMPLATE.subtitle,
     station: cfgFields.station.value.trim() || DEFAULT_TEMPLATE.station,
     polaroidSub: cfgFields.polaroidSub.value.trim() || DEFAULT_TEMPLATE.polaroidSub,
     defaultName: cfgFields.defaultName.value.trim() || DEFAULT_TEMPLATE.defaultName,
     defaultCrime: cfgFields.defaultCrime.value.trim() || DEFAULT_TEMPLATE.defaultCrime,
     stripTitle: cfgFields.stripTitle.value.trim() || DEFAULT_TEMPLATE.stripTitle,
-    stripDate: cfgFields.stripDate.value.trim() || DEFAULT_TEMPLATE.stripDate,
-    footer: cfgFields.footer.value.trim() || DEFAULT_TEMPLATE.footer
+    stripDate: cfgFields.stripDate.value.trim() || DEFAULT_TEMPLATE.stripDate
   };
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(newTemplate));
@@ -1530,9 +1483,9 @@ async function createOutputs() {
   outputUrls = [];
 
   individualPreview.innerHTML = "";
-  const safePrefix = (activeTemplate.title || "Event")
+  const safePrefix = (activeTemplate.stripTitle || activeTemplate.station || "Photo-Booth")
     .replace(/[^a-z0-9]+/gi, "-")
-    .replace(/^-|-$/g, "") || "Event";
+    .replace(/^-|-$/g, "") || "Photo-Booth";
 
   if (outputMode === "polaroids") {
     document.getElementById("result-title").textContent =
@@ -1592,8 +1545,8 @@ document.getElementById("share-btn").addEventListener("click", async () => {
         navigator.canShare({ files: outputFiles })) {
 
       await navigator.share({
-        title: `${activeTemplate.title || DEFAULT_TEMPLATE.title} Mugshots`,
-        text: `My booking photographs from ${activeTemplate.station || DEFAULT_TEMPLATE.station}.`,
+        title: `${activeTemplate.stripTitle || activeTemplate.station || "Photo Booth"} Mugshots`,
+        text: `My booking photographs from ${activeTemplate.station || "Photo Booth"}.`,
         files: outputFiles
       });
 
